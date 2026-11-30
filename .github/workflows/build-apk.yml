@@ -9,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -18,7 +19,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -30,6 +30,10 @@ jobs:
           ZIP_FILE="PlatinumVVK-Screen-Recorder-Project-v1.2.zip"
           unzip -q "$ZIP_FILE" -d project
 
+      - name: Fix Java version
+        run: |
+          sed -i 's/VERSION_1_8/VERSION_17/g' project/app/build.gradle
+
       - name: Build APK
         run: |
           cd project
@@ -40,3 +44,4 @@ jobs:
         with:
           name: PlatinumVVK-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
+
